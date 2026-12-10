@@ -9,8 +9,29 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Toaster as Sonner } from 'sonner'
 
 import type { ToasterProps } from 'sonner'
+import type { UIProps } from './ui-props'
 
-const Toaster = ({ ...props }: ToasterProps) => {
+type ToasterConfig = Pick<
+  ToasterProps,
+  | 'position'
+  | 'closeButton'
+  | 'richColors'
+  | 'duration'
+  | 'visibleToasts'
+  | 'containerAriaLabel'
+>
+
+function Toaster({
+  position,
+  closeButton,
+  richColors,
+  duration,
+  visibleToasts,
+  containerAriaLabel,
+}: UIProps<ToasterConfig> & {
+  icons?: never
+  toastOptions?: never
+}) {
   return (
     <Sonner
       theme="system"
@@ -30,7 +51,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
           <HugeiconsIcon icon={Loading03Icon} className="size-5 animate-spin" />
         ),
       }}
-      {...props}
+      position={position}
+      closeButton={closeButton}
+      richColors={richColors}
+      duration={duration}
+      visibleToasts={visibleToasts}
+      containerAriaLabel={containerAriaLabel}
     />
   )
 }

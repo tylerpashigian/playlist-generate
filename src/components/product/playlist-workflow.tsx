@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { RouterButton } from '@/components/router-button'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -174,10 +174,10 @@ export function PlaylistWorkflow() {
                 return (
                   <Button
                     type="button"
-                    size="sm"
+
                     variant="outline"
                     aria-label={actionLabel}
-                    className="h-11 w-11 p-0 sm:h-8 sm:w-auto sm:px-3"
+                    size="responsive-icon"
                     onClick={() =>
                       handleTrackInclusionChange(track.position, isExcluded)
                     }
@@ -343,9 +343,11 @@ function ArtistSearchPanel({
 
   return (
     <section className="flex flex-col gap-3 sm:flex-row sm:items-center w-full lg:pb-8">
-      <Text size="sm" weight="semibold" className="text-foreground shrink-0">
-        Artist
-      </Text>
+      <div className="shrink-0">
+        <Text size="sm" weight="semibold" tone="default">
+          Artist
+        </Text>
+      </div>
       <div className="w-full">
         <Combobox<Artist>
           items={artists}
@@ -368,7 +370,7 @@ function ArtistSearchPanel({
           autoComplete="none"
         >
           <ComboboxInput
-            className="w-full"
+            fullWidth
             placeholder="Search for an artist"
             disabled={isGenerating}
             showClear
@@ -383,19 +385,10 @@ function ArtistSearchPanel({
                   disabled={isGenerating}
                 >
                   <span className="grid min-w-0 gap-1">
-                    <Text
-                      as="span"
-                      size="sm"
-                      weight="medium"
-                      className="truncate"
-                    >
+                    <Text as="span" size="sm" weight="medium" wrap="truncate">
                       {artist.name}
                     </Text>
-                    <Text
-                      as="span"
-                      size="xs"
-                      className="truncate text-muted-foreground"
-                    >
+                    <Text as="span" size="xs" wrap="truncate" tone="muted">
                       {artist.disambiguation ||
                         artist.sortName ||
                         'Generate a recent-setlist playlist'}
@@ -459,26 +452,24 @@ function GeneratedPlaylistActions({
           {isSaving ? 'Saving' : 'Save draft'}
         </Button>
       ) : authGate === 'verify' ? (
-        <Button type="button" disabled={!playlist} asChild={Boolean(playlist)}>
-          {playlist ? (
-            <Link
-              to="/auth"
-              search={{ redirect: '/app', verificationRequired: true }}
-            >
-              Verify email to save
-            </Link>
-          ) : (
-            'Save draft'
-          )}
-        </Button>
+        playlist ? (
+          <RouterButton
+            to="/auth"
+            search={{ redirect: '/app', verificationRequired: true }}
+          >
+            Verify email to save
+          </RouterButton>
+        ) : (
+          <Button type="button" disabled>
+            Save draft
+          </Button>
+        )
       ) : (
         <>
           {playlist ? (
-            <Button type="button" asChild>
-              <Link to="/auth" search={{ redirect: '/app' }}>
-                Sign in to save
-              </Link>
-            </Button>
+            <RouterButton to="/auth" search={{ redirect: '/app' }}>
+              Sign in to save
+            </RouterButton>
           ) : (
             <Button type="button" disabled>
               Save draft
@@ -501,12 +492,14 @@ function AuthGatePanel({
 }) {
   return (
     <section className="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-5">
-      <Heading4 className="text-foreground">{title}</Heading4>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        {description}
-      </Text>
-      <Button type="button" className="mt-4" asChild>
-        <Link
+      <Heading4 tone="default">{title}</Heading4>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          {description}
+        </Text>
+      </div>
+      <div className="mt-4">
+        <RouterButton
           to="/auth"
           search={{
             redirect: '/app',
@@ -514,8 +507,8 @@ function AuthGatePanel({
           }}
         >
           {action}
-        </Link>
-      </Button>
+        </RouterButton>
+      </div>
     </section>
   )
 }
@@ -569,75 +562,84 @@ export function SavedPlaylistsPanel({
     <section className="text-card-foreground">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Text
-            size="xs"
-            weight="semibold"
-            className="uppercase text-muted-foreground"
-          >
+          <Text size="xs" weight="semibold" variant="label" tone="muted">
             Your concert prep
           </Text>
-          <Heading4 className="mt-1 text-foreground">Your playlists</Heading4>
+          <div className="mt-1">
+            <Heading4 tone="default">Your playlists</Heading4>
+          </div>
         </div>
-        <Button variant="outline" size="sm" asChild>
-          <Link to="/app">Build a playlist</Link>
-        </Button>
+        <RouterButton variant="outline" size="sm" to="/app">
+          Build a playlist
+        </RouterButton>
       </div>
       {errorMessage ? (
-        <Text size="sm" className="mt-3 text-destructive">
-          {errorMessage}
-        </Text>
+        <div className="mt-3">
+          <Text size="sm" tone="danger">
+            {errorMessage}
+          </Text>
+        </div>
       ) : null}
       {isLoading ? (
-        <Text size="sm" className="mt-5 text-muted-foreground">
-          Loading playlists
-        </Text>
+        <div className="mt-5">
+          <Text size="sm" tone="muted">
+            Loading playlists
+          </Text>
+        </div>
       ) : null}
       {!isLoading && !continuingPlaylist ? (
         <div className="mt-5 rounded-2xl border border-border bg-card px-5 py-7 sm:px-6">
-          <Heading4 className="text-foreground">Start with an artist</Heading4>
-          <Text size="sm" className="mt-2 max-w-105 text-muted-foreground">
-            Build a playlist from recent setlist history, then return here to
-            review it and export when it is ready.
-          </Text>
-          <Button className="mt-5" asChild>
-            <Link to="/app">
+          <Heading4 tone="default">Start with an artist</Heading4>
+          <div className="mt-2 max-w-105">
+            <Text size="sm" tone="muted">
+              Build a playlist from recent setlist history, then return here to
+              review it and export when it is ready.
+            </Text>
+          </div>
+          <div className="mt-5">
+            <RouterButton to="/app">
               Build your first playlist
               <HugeiconsIcon icon={ArrowRight01Icon} />
-            </Link>
-          </Button>
+            </RouterButton>
+          </div>
         </div>
       ) : null}
       {continuingPlaylist ? (
         <div className="mt-5 rounded-2xl border border-border bg-card p-4 sm:p-5">
           <div className="rounded-xl bg-muted/55 p-4 sm:p-5">
-            <Text size="xs" weight="semibold" className="text-muted-foreground">
+            <Text size="xs" weight="semibold" tone="muted">
               Continue reviewing
             </Text>
-            <Heading4 className="mt-2 text-foreground">
-              {continuingPlaylist.name}
-            </Heading4>
-            <Text size="sm" className="mt-1 text-muted-foreground">
-              {continuingPlaylist.artist.name} · {continuingPlaylist.trackCount}{' '}
-              tracks · {getPlaylistStatusLabel(continuingPlaylist.status)}
-            </Text>
-            <Text size="sm" className="mt-3 max-w-105 text-muted-foreground">
-              Review the evidence and track matches before exporting to a
-              connected service.
-            </Text>
-            <Button className="mt-5" asChild>
-              <Link
+            <div className="mt-2">
+              <Heading4 tone="default">{continuingPlaylist.name}</Heading4>
+            </div>
+            <div className="mt-1">
+              <Text size="sm" tone="muted">
+                {continuingPlaylist.artist.name} ·{' '}
+                {continuingPlaylist.trackCount} tracks ·{' '}
+                {getPlaylistStatusLabel(continuingPlaylist.status)}
+              </Text>
+            </div>
+            <div className="mt-3 max-w-105">
+              <Text size="sm" tone="muted">
+                Review the evidence and track matches before exporting to a
+                connected service.
+              </Text>
+            </div>
+            <div className="mt-5">
+              <RouterButton
                 to="/playlists/$playlistId"
                 params={{ playlistId: continuingPlaylist.id }}
               >
                 Continue reviewing
                 <HugeiconsIcon icon={ArrowRight01Icon} />
-              </Link>
-            </Button>
+              </RouterButton>
+            </div>
           </div>
 
           {remainingPlaylists.length > 0 ? (
             <div className="mt-5 border-t border-border pt-5">
-              <Text size="sm" weight="semibold" className="text-foreground">
+              <Text size="sm" weight="semibold" tone="default">
                 More playlists
               </Text>
               <div className="mt-2 divide-y divide-border">
@@ -647,23 +649,25 @@ export function SavedPlaylistsPanel({
                     className="flex items-center justify-between gap-3 py-3"
                   >
                     <div className="min-w-0">
-                      <Text size="sm" weight="semibold" className="truncate">
+                      <Text size="sm" weight="semibold" wrap="truncate">
                         {playlist.name}
                       </Text>
-                      <Text size="xs" className="mt-1 text-muted-foreground">
-                        {playlist.artist.name} · {playlist.trackCount} tracks ·{' '}
-                        {getPlaylistStatusLabel(playlist.status)}
-                      </Text>
+                      <div className="mt-1">
+                        <Text size="xs" tone="muted">
+                          {playlist.artist.name} · {playlist.trackCount} tracks
+                          · {getPlaylistStatusLabel(playlist.status)}
+                        </Text>
+                      </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
-                      <Button variant="ghost" size="sm" asChild>
-                        <Link
-                          to="/playlists/$playlistId"
-                          params={{ playlistId: playlist.id }}
-                        >
-                          Open
-                        </Link>
-                      </Button>
+                      <RouterButton
+                        variant="ghost"
+                        size="sm"
+                        to="/playlists/$playlistId"
+                        params={{ playlistId: playlist.id }}
+                      >
+                        Open
+                      </RouterButton>
                       {onDelete ? (
                         <Button
                           type="button"

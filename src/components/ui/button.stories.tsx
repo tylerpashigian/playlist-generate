@@ -1,4 +1,4 @@
-import { Button } from './button'
+import { Button, ButtonLink } from './button'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -76,10 +76,6 @@ export const Disabled: Story = {
   },
 }
 
-export const AsLink: Story = {
-  render: () => (
-    <Button asChild>
-      <a href="/app">Open app</a>
-    </Button>
-  ),
+export const Navigation: Story = {
+  render: () => <ButtonLink href="/app">Open app</ButtonLink>,
 }
