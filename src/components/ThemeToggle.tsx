@@ -73,7 +73,7 @@ export default function ThemeToggle() {
       aria-label={label}
       title={label}
       variant="outline"
-      className="rounded-full"
+      shape="round"
     >
       {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'}
     </Button>

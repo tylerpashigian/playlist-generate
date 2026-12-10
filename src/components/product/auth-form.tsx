@@ -110,7 +110,7 @@ export function AuthForm({
   if (auth.isSessionLoading) {
     return (
       <AuthCard>
-        <Text size="sm" className="text-muted-foreground">
+        <Text size="sm" tone="muted">
           Checking session
         </Text>
       </AuthCard>
@@ -121,11 +121,11 @@ export function AuthForm({
     return (
       <AuthCard>
         <div className="space-y-1">
-          <Text size="sm" weight="semibold" className="text-muted-foreground">
+          <Text size="sm" weight="semibold" tone="muted">
             Verify email
           </Text>
-          <Heading4 className="text-foreground">Check your inbox</Heading4>
-          <Text size="sm" className="text-muted-foreground">
+          <Heading4 tone="default">Check your inbox</Heading4>
+          <Text size="sm" tone="muted">
             Verify {auth.user.email} before continuing.
           </Text>
         </div>
@@ -144,9 +144,11 @@ export function AuthForm({
         ) : null}
 
         {auth.authError ? (
-          <Text size="sm" className="mt-4 text-red-600">
-            {auth.authError}
-          </Text>
+          <div className="mt-4">
+            <Text size="sm" tone="danger">
+              {auth.authError}
+            </Text>
+          </div>
         ) : null}
 
         <div className="mt-6 grid gap-3">
@@ -186,11 +188,11 @@ export function AuthForm({
     return (
       <AuthCard>
         <div className="space-y-1">
-          <Text size="sm" weight="semibold" className="text-muted-foreground">
+          <Text size="sm" weight="semibold" tone="muted">
             Account
           </Text>
-          <Heading4 className="text-foreground">{auth.user.name}</Heading4>
-          <Text size="sm" className="text-muted-foreground">
+          <Heading4 tone="default">{auth.user.name}</Heading4>
+          <Text size="sm" tone="muted">
             {auth.user.email}
           </Text>
         </div>
@@ -220,13 +222,13 @@ export function AuthForm({
   return (
     <AuthCard>
       <div className="space-y-1">
-        <Text size="sm" weight="semibold" className="text-muted-foreground">
+        <Text size="sm" weight="semibold" tone="muted">
           Account
         </Text>
-        <Heading4 className="text-foreground">
+        <Heading4 tone="default">
           {isSignUp ? 'Create account' : 'Sign in'}
         </Heading4>
-        <Text size="sm" className="text-muted-foreground">
+        <Text size="sm" tone="muted">
           Use email or Google to access your app account.
         </Text>
       </div>
@@ -256,22 +258,24 @@ export function AuthForm({
         </StatusMessage>
       ) : null}
 
-      <Button
-        type="button"
-        variant="outline"
-        className="mt-6 w-full"
-        disabled={auth.isAuthenticating}
-        onClick={() => {
-          void auth.signInWithGoogle(redirect)
-        }}
-      >
-        <>{auth.isAuthenticating ? 'Please wait' : 'Continue with Google'}</>
-        <HugeiconsIcon icon={GoogleIcon} />
-      </Button>
+      <div className="mt-6">
+        <Button
+          type="button"
+          variant="outline"
+          fullWidth
+          disabled={auth.isAuthenticating}
+          onClick={() => {
+            void auth.signInWithGoogle(redirect)
+          }}
+        >
+          <>{auth.isAuthenticating ? 'Please wait' : 'Continue with Google'}</>
+          <HugeiconsIcon icon={GoogleIcon} />
+        </Button>
+      </div>
 
       <div className="my-6 flex items-center gap-3">
         <div className="h-px flex-1 bg-border" />
-        <Text as="span" size="xs" className="text-muted-foreground">
+        <Text as="span" size="xs" tone="muted">
           or
         </Text>
         <div className="h-px flex-1 bg-border" />
@@ -345,7 +349,7 @@ export function AuthForm({
         </form.Field>
 
         {auth.authError ? (
-          <Text size="sm" className="text-red-600">
+          <Text size="sm" tone="danger">
             {auth.authError}
           </Text>
         ) : null}
@@ -409,17 +413,19 @@ export function AuthForm({
         </form.Subscribe>
       </form>
 
-      <Button
-        type="button"
-        variant="link"
-        className="mt-4 h-auto p-0"
-        onClick={() => {
-          setIsSignUp((value) => !value)
-          form.reset(defaultAuthFormValues)
-        }}
-      >
-        {isSignUp ? 'Use an existing account' : 'Create a new account'}
-      </Button>
+      <div className="mt-4">
+        <Button
+          type="button"
+          variant="link"
+          size="inline"
+          onClick={() => {
+            setIsSignUp((value) => !value)
+            form.reset(defaultAuthFormValues)
+          }}
+        >
+          {isSignUp ? 'Use an existing account' : 'Create a new account'}
+        </Button>
+      </div>
     </AuthCard>
   )
 }
@@ -439,12 +445,9 @@ function StatusMessage({
         : 'border-border bg-muted text-muted-foreground'
 
   return (
-    <Text
-      size="sm"
-      className={`mt-4 rounded-md border px-3 py-2 ${toneClassName}`}
-    >
-      {children}
-    </Text>
+    <div className={`mt-4 rounded-md border px-3 py-2 ${toneClassName}`}>
+      <Text size="sm">{children}</Text>
+    </div>
   )
 }
 
@@ -513,16 +516,11 @@ function Field({
         aria-describedby={error ? `${id}-error` : undefined}
         onBlur={onBlur}
         onChange={(event) => onChange(event.target.value)}
-        className="bg-background"
+        variant="filled"
         required
       />
       {error ? (
-        <Text
-          as="span"
-          id={`${id}-error`}
-          size="sm"
-          className="text-destructive"
-        >
+        <Text as="span" id={`${id}-error`} size="sm" tone="danger">
           {error}
         </Text>
       ) : null}

@@ -1,3 +1,4 @@
+import { RouterButton } from '@/components/router-button'
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
 import {
   Home01Icon,
@@ -14,8 +15,6 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
@@ -71,25 +70,23 @@ export function AccountDrawer() {
       showSwipeHandle={showSwipeHandle}
     >
       <AccountDrawerTriggers auth={auth} />
-      <DrawerContent className="[--bleed:0px] [--drawer-inset:0px] rounded-t-3xl md:[--drawer-inset:0.5rem] md:rounded-xl">
+      <DrawerContent variant="inset">
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <DrawerHeader className="hidden border-b border-border pb-4 md:block md:p-8 md:pb-6">
+          <div className="hidden shrink-0 border-b border-border pb-4 md:block md:p-8 md:pb-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <DrawerTitle className="type-heading-4">Account</DrawerTitle>
-                <DrawerDescription className="mt-2 max-w-80">
-                  Manage connected services and account activity.
-                </DrawerDescription>
+                <DrawerTitle size="lg">Account</DrawerTitle>
+                <div className="mt-2 max-w-80">
+                  <DrawerDescription>
+                    Manage connected services and account activity.
+                  </DrawerDescription>
+                </div>
               </div>
-              <DrawerClose
-                render={
-                  <Button variant="outline" size="sm">
-                    Close
-                  </Button>
-                }
-              />
+              <DrawerClose variant="outline" size="sm">
+                Close
+              </DrawerClose>
             </div>
-          </DrawerHeader>
+          </div>
 
           <MobileDrawerBody
             auth={auth}
@@ -108,7 +105,7 @@ export function AccountDrawer() {
                   email={auth.user.email}
                 />
                 {!auth.isAuthenticated ? (
-                  <Text size="sm" className="text-muted-foreground">
+                  <Text size="sm" tone="muted">
                     Verify your email before saving playlists, managing
                     connected services, or exporting to streaming providers.
                   </Text>
@@ -134,7 +131,7 @@ export function AccountDrawer() {
                 ) : null}
               </>
             ) : (
-              <Text size="sm" className="text-muted-foreground">
+              <Text size="sm" tone="muted">
                 Sign in to save playlists, manage connected services, and export
                 to streaming providers.
               </Text>
@@ -143,22 +140,21 @@ export function AccountDrawer() {
 
           <MobileDrawerFooter auth={auth} onNavigate={() => setOpen(false)} />
 
-          <DrawerFooter className="hidden border-t border-border p-8 pt-4 md:flex">
+          <div className="mt-auto hidden shrink-0 flex-col gap-2 border-t border-border p-8 pt-4 md:flex">
             {auth.isSignedIn ? (
               <>
                 {auth.isAuthenticated ? (
-                  <Button asChild onClick={() => setOpen(false)}>
-                    <Link to="/profile">Manage profile</Link>
-                  </Button>
+                  <RouterButton onClick={() => setOpen(false)} to="/profile">
+                    Manage profile
+                  </RouterButton>
                 ) : (
-                  <Button asChild onClick={() => setOpen(false)}>
-                    <Link
-                      to="/auth"
-                      search={{ redirect: '/app', verificationRequired: true }}
-                    >
-                      Verify email
-                    </Link>
-                  </Button>
+                  <RouterButton
+                    onClick={() => setOpen(false)}
+                    to="/auth"
+                    search={{ redirect: '/app', verificationRequired: true }}
+                  >
+                    Verify email
+                  </RouterButton>
                 )}
                 <Button
                   type="button"
@@ -170,11 +166,11 @@ export function AccountDrawer() {
                 </Button>
               </>
             ) : (
-              <Button asChild onClick={() => setOpen(false)}>
-                <Link to="/auth">Login</Link>
-              </Button>
+              <RouterButton onClick={() => setOpen(false)} to="/auth">
+                Login
+              </RouterButton>
             )}
-          </DrawerFooter>
+          </div>
         </div>
       </DrawerContent>
     </Drawer>
@@ -189,53 +185,32 @@ function AccountDrawerTriggers({
   if (!auth.isSignedIn && !auth.isSessionLoading) {
     return (
       <>
-        <DrawerTrigger
-          render={
-            <Button
-              type="button"
-              variant="outline"
-              size="icon-sm"
-              className="md:hidden"
-              aria-label="Open navigation menu"
-            >
-              <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} />
-            </Button>
-          }
-        />
-        <DrawerTrigger
-          render={
-            <Button
-              variant="outline"
-              size="sm"
-              className="hidden md:inline-flex"
-            >
-              Login
-            </Button>
-          }
-        />
+        <div className="md:hidden">
+          <DrawerTrigger
+            variant="outline"
+            size="icon-sm"
+            aria-label="Open navigation menu"
+          >
+            <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} />
+          </DrawerTrigger>
+        </div>
+        <div className="hidden md:block">
+          <DrawerTrigger variant="outline" size="sm">
+            Login
+          </DrawerTrigger>
+        </div>
       </>
     )
   }
 
-  return <DrawerTrigger render={<AccountDrawerTrigger auth={auth} />} />
-}
-
-function AccountDrawerTrigger({
-  auth,
-  ...props
-}: React.ComponentPropsWithoutRef<'button'> & {
-  auth: ReturnType<typeof useAuthSession>
-}) {
   return (
-    <Button
-      type="button"
+    <DrawerTrigger
       variant="outline"
       size="icon-sm"
       aria-label="Open account drawer"
-      {...props}
     >
       <HugeiconsIcon icon={UserIcon} strokeWidth={2} />
-    </Button>
+    </DrawerTrigger>
   )
 }
 
@@ -265,17 +240,20 @@ function AccountIdentity({
       <div className="min-w-0">
         {compact ? (
           <Text
-            as="span"
+            as="div"
             size="sm"
             weight="semibold"
-            className="block truncate text-foreground"
+            wrap="truncate"
+            tone="default"
           >
             {name}
           </Text>
         ) : (
-          <Heading4 className="truncate text-foreground">{name}</Heading4>
+          <Heading4 wrap="truncate" tone="default">
+            {name}
+          </Heading4>
         )}
-        <Text size="sm" className="truncate text-muted-foreground">
+        <Text size="sm" wrap="truncate" tone="muted">
           {email}
         </Text>
       </div>
@@ -289,7 +267,9 @@ function MobileNavigation({ onNavigate }: { onNavigate: () => void }) {
   })
   return (
     <nav aria-label="Explore Encore" className="flex flex-col gap-1.5">
-      <Heading4 className="px-2 pb-1 text-foreground">Explore</Heading4>
+      <div className="px-2 pb-1">
+        <Heading4 tone="default">Explore</Heading4>
+      </div>
       {mobileNavItems.map((item) => {
         const isCurrent = pathname === item.to
 
@@ -338,7 +318,7 @@ function MobileDrawerBody({
     <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 pb-4 pt-5 md:hidden">
       <MobileNavigation onNavigate={onNavigate} />
       <section className="border-t border-border pt-5">
-        <Heading4 className="text-foreground">Account</Heading4>
+        <Heading4 tone="default">Account</Heading4>
         {auth.isSignedIn && auth.user ? (
           <>
             <div className="mt-3 flex min-w-0 items-center justify-between gap-3">
@@ -364,15 +344,19 @@ function MobileDrawerBody({
                 isAppleMusicConnected={isAppleMusicConnected}
               />
             ) : (
-              <Text size="sm" className="mt-3 text-muted-foreground">
-                Verify your email to manage connections and export playlists.
-              </Text>
+              <div className="mt-3">
+                <Text size="sm" tone="muted">
+                  Verify your email to manage connections and export playlists.
+                </Text>
+              </div>
             )}
           </>
         ) : (
-          <Text size="sm" className="mt-2 max-w-80 text-muted-foreground">
-            Sign in to save playlists and export them to a listening service.
-          </Text>
+          <div className="mt-2 max-w-80">
+            <Text size="sm" tone="muted">
+              Sign in to save playlists and export them to a listening service.
+            </Text>
+          </div>
         )}
       </section>
     </div>
@@ -387,28 +371,28 @@ function MobileDrawerFooter({
   onNavigate: () => void
 }) {
   return (
-    <DrawerFooter className="border-t border-border px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
+    <div className="mt-auto flex shrink-0 flex-col gap-2 border-t border-border px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
       {auth.isSignedIn ? (
         auth.isAuthenticated ? (
-          <Button asChild size="sm" onClick={onNavigate}>
-            <Link to="/profile">Manage account</Link>
-          </Button>
+          <RouterButton size="sm" onClick={onNavigate} to="/profile">
+            Manage account
+          </RouterButton>
         ) : (
-          <Button asChild size="sm" onClick={onNavigate}>
-            <Link
-              to="/auth"
-              search={{ redirect: '/app', verificationRequired: true }}
-            >
-              Verify email
-            </Link>
-          </Button>
+          <RouterButton
+            size="sm"
+            onClick={onNavigate}
+            to="/auth"
+            search={{ redirect: '/app', verificationRequired: true }}
+          >
+            Verify email
+          </RouterButton>
         )
       ) : (
-        <Button asChild size="sm" onClick={onNavigate}>
-          <Link to="/auth">Login</Link>
-        </Button>
+        <RouterButton size="sm" onClick={onNavigate} to="/auth">
+          Login
+        </RouterButton>
       )}
-    </DrawerFooter>
+    </div>
   )
 }
 
@@ -438,12 +422,7 @@ function MobileConnections({
 
   return (
     <section className="mt-5 border-t border-border pt-4">
-      <Text
-        as="span"
-        size="xs"
-        weight="semibold"
-        className="uppercase text-muted-foreground"
-      >
+      <Text as="span" size="xs" weight="semibold" variant="label" tone="muted">
         Connections
       </Text>
       <div className="mt-2 divide-y divide-border">
@@ -455,13 +434,11 @@ function MobileConnections({
             <Text as="span" size="sm" weight="medium">
               {service.name}
             </Text>
-            <Text
-              as="span"
-              size="xs"
-              className="shrink-0 text-muted-foreground"
-            >
-              {service.status}
-            </Text>
+            <span className="shrink-0">
+              <Text as="span" size="xs" tone="muted">
+                {service.status}
+              </Text>
+            </span>
           </div>
         ))}
       </div>
@@ -487,12 +464,14 @@ function AccountMetrics({
 function MetricTile({ value, label }: { value: number; label: string }) {
   return (
     <div className="rounded-xl border border-border bg-background p-4">
-      <Text as="div" size="lg" weight="semibold" className="text-foreground">
+      <Text as="div" size="lg" weight="semibold" tone="default">
         {value}
       </Text>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        {label}
-      </Text>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          {label}
+        </Text>
+      </div>
     </div>
   )
 }
@@ -508,11 +487,7 @@ function ConnectedServices({
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <Text
-        size="xs"
-        weight="semibold"
-        className="uppercase text-muted-foreground"
-      >
+      <Text size="xs" weight="semibold" variant="label" tone="muted">
         Connected services
       </Text>
       {isSpotifyAvailable ? (
@@ -558,16 +533,18 @@ function ServiceRow({
       )}
     >
       <div className="min-w-0">
-        <Text size="sm" weight="semibold" className="truncate text-foreground">
+        <Text size="sm" weight="semibold" wrap="truncate" tone="default">
           {name}
         </Text>
-        <Text size="sm" className="truncate text-muted-foreground">
+        <Text size="sm" wrap="truncate" tone="muted">
           {description}
         </Text>
       </div>
-      <Text as="span" size="sm" weight="medium" className="shrink-0">
-        {status}
-      </Text>
+      <span className="shrink-0">
+        <Text as="span" size="sm" weight="medium">
+          {status}
+        </Text>
+      </span>
     </div>
   )
 }

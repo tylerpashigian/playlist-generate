@@ -20,13 +20,23 @@ export function PlaylistDetailLoading() {
         className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-8"
       >
         <div className="min-w-0 flex-1">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="mt-3 h-9 w-3/4 max-w-96" />
-          <Skeleton className="mt-2 h-5 w-4/5 max-w-80" />
+          <div className="h-4 w-28">
+            <Skeleton />
+          </div>
+          <div className="mt-3 h-9 w-3/4 max-w-96">
+            <Skeleton />
+          </div>
+          <div className="mt-2 h-5 w-4/5 max-w-80">
+            <Skeleton />
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Skeleton className="h-9 w-48" />
-          <Skeleton className="h-9 w-32" />
+          <div className="h-9 w-48">
+            <Skeleton />
+          </div>
+          <div className="h-9 w-32">
+            <Skeleton />
+          </div>
         </div>
       </section>
 
@@ -45,8 +55,12 @@ function PlaylistTracksLoading() {
   return (
     <section className="col-span-1 min-w-0 lg:col-span-3">
       <div>
-        <Skeleton className="h-7 w-56 max-w-3/4" />
-        <Skeleton className="mt-1 h-5 w-72 max-w-full" />
+        <div className="h-7 w-56 max-w-3/4">
+          <Skeleton />
+        </div>
+        <div className="mt-1 h-5 w-72 max-w-full">
+          <Skeleton />
+        </div>
       </div>
 
       <ol
@@ -59,12 +73,20 @@ function PlaylistTracksLoading() {
             className="overflow-hidden rounded-lg border border-border bg-background"
           >
             <div className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 p-3">
-              <Skeleton className="h-4 w-5" />
-              <div className="grid min-w-0 gap-1">
-                <Skeleton className={`h-5 max-w-full ${track.titleWidth}`} />
-                <Skeleton className={`h-4 max-w-full ${track.detailWidth}`} />
+              <div className="h-4 w-5">
+                <Skeleton />
               </div>
-              <Skeleton className={`h-11 ${track.scoreWidth}`} />
+              <div className="grid min-w-0 gap-1">
+                <div className={`h-5 max-w-full ${track.titleWidth}`}>
+                  <Skeleton />
+                </div>
+                <div className={`h-4 max-w-full ${track.detailWidth}`}>
+                  <Skeleton />
+                </div>
+              </div>
+              <div className={`h-11 ${track.scoreWidth}`}>
+                <Skeleton />
+              </div>
             </div>
           </li>
         ))}
@@ -76,19 +98,33 @@ function PlaylistTracksLoading() {
 function ExportActionsLoading() {
   return (
     <aside className="col-span-1 min-w-0 border-t border-border pt-6 sm:pt-8 lg:col-span-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-      <Skeleton className="h-4 w-16" />
-      <Skeleton className="mt-1 h-7 w-44 max-w-full" />
+      <div className="h-4 w-16">
+        <Skeleton />
+      </div>
+      <div className="mt-1 h-7 w-44 max-w-full">
+        <Skeleton />
+      </div>
       <div className="mt-1 grid gap-1">
-        <Skeleton className="h-5 w-full max-w-80" />
-        <Skeleton className="h-5 w-3/4 max-w-64" />
+        <div className="h-5 w-full max-w-80">
+          <Skeleton />
+        </div>
+        <div className="h-5 w-3/4 max-w-64">
+          <Skeleton />
+        </div>
       </div>
 
       <div className="mt-5 grid gap-2">
-        <Skeleton className="h-5 w-32" />
-        <Skeleton className="h-9 w-full" />
+        <div className="h-5 w-32">
+          <Skeleton />
+        </div>
+        <div className="h-9 w-full">
+          <Skeleton />
+        </div>
       </div>
 
-      <Skeleton className="mt-5 h-5 w-full max-w-72" />
+      <div className="mt-5 h-5 w-full max-w-72">
+        <Skeleton />
+      </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {Array.from({ length: 4 }, (_, index) => (
@@ -96,16 +132,26 @@ function ExportActionsLoading() {
             key={index}
             className="rounded-xl border border-border bg-background p-4"
           >
-            <Skeleton className="h-7 w-10" />
-            <Skeleton className="mt-1 h-5 w-24 max-w-full" />
+            <div className="h-7 w-10">
+              <Skeleton />
+            </div>
+            <div className="mt-1 h-5 w-24 max-w-full">
+              <Skeleton />
+            </div>
           </div>
         ))}
       </div>
 
       <div className="mt-5 grid gap-2">
-        <Skeleton className="h-9 w-full" />
-        <Skeleton className="h-9 w-full" />
-        <Skeleton className="h-9 w-full" />
+        <div className="h-9 w-full">
+          <Skeleton />
+        </div>
+        <div className="h-9 w-full">
+          <Skeleton />
+        </div>
+        <div className="h-9 w-full">
+          <Skeleton />
+        </div>
       </div>
     </aside>
   )

@@ -236,7 +236,7 @@ describe('ExportActionsPanel', () => {
 
     expect(screen.getByText('Connect Spotify to export')).toBeTruthy()
     expect(
-      screen.getByRole('button', { name: 'Manage connections' }),
+      screen.getByRole('link', { name: 'Manage connections' }),
     ).toHaveProperty('href', expect.stringContaining('/profile'))
     expect(
       screen.queryByRole('button', { name: 'Auto-match tracks' }),

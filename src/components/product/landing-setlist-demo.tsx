@@ -82,15 +82,18 @@ export function LandingSetlistDemo() {
               as="span"
               size="xs"
               weight="semibold"
-              className="uppercase text-muted-foreground"
+              variant="label"
+              tone="muted"
             >
               Try the field guide
             </Text>
-            <Heading4 className="mt-1 text-foreground">
-              Search recent shows. Reveal the likely set.
-            </Heading4>
+            <div className="mt-1">
+              <Heading4 tone="default">
+                Search recent shows. Reveal the likely set.
+              </Heading4>
+            </div>
           </div>
-          <Badge variant="outline" size="lg" className="w-fit bg-background">
+          <Badge variant="outline-filled" size="lg">
             <span
               aria-hidden="true"
               className={`size-1.5 rounded-full ${
@@ -125,45 +128,49 @@ export function LandingSetlistDemo() {
               </Text>
             </div>
           </div>
-          <Button
-            type="button"
-            size="lg"
-            className="min-h-11 self-end px-4"
-            onClick={() => setIsRevealed((current) => !current)}
-          >
-            {isRevealed ? (
-              <>
-                <HugeiconsIcon
-                  aria-hidden="true"
-                  icon={RefreshIcon}
-                  strokeWidth={2}
-                />
-                Reset preview
-              </>
-            ) : (
-              <>
-                Reveal likely set
-                <HugeiconsIcon
-                  aria-hidden="true"
-                  icon={ArrowRight01Icon}
-                  strokeWidth={2}
-                />
-              </>
-            )}
-          </Button>
+          <div className="self-end">
+            <Button
+              type="button"
+
+              size="touch"
+              onClick={() => setIsRevealed((current) => !current)}
+            >
+              {isRevealed ? (
+                <>
+                  <HugeiconsIcon
+                    aria-hidden="true"
+                    icon={RefreshIcon}
+                    strokeWidth={2}
+                  />
+                  Reset preview
+                </>
+              ) : (
+                <>
+                  Reveal likely set
+                  <HugeiconsIcon
+                    aria-hidden="true"
+                    icon={ArrowRight01Icon}
+                    strokeWidth={2}
+                  />
+                </>
+              )}
+            </Button>
+          </div>
         </div>
 
         <div className="p-4 sm:p-6">
           <div className="border-b border-border pb-5">
             <div className="grid gap-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-end">
               <div>
-                <Text size="sm" weight="semibold" className="text-foreground">
+                <Text size="sm" weight="semibold" tone="default">
                   How Encore weighs recent shows
                 </Text>
-                <Text size="xs" className="mt-1 text-muted-foreground">
-                  Newer setlists contribute more points to every song they
-                  contain.
-                </Text>
+                <div className="mt-1">
+                  <Text size="xs" tone="muted">
+                    Newer setlists contribute more points to every song they
+                    contain.
+                  </Text>
+                </div>
               </div>
               <div>
                 <div
@@ -193,10 +200,10 @@ export function LandingSetlistDemo() {
                   ))}
                 </div>
                 <div className="mt-2 flex justify-between">
-                  <Text size="xs" className="text-muted-foreground">
+                  <Text size="xs" tone="muted">
                     Newest · {strongestRecencyWeight} points
                   </Text>
-                  <Text size="xs" className="text-muted-foreground">
+                  <Text size="xs" tone="muted">
                     Oldest · 1 point
                   </Text>
                 </div>
@@ -259,17 +266,20 @@ export function LandingSetlistDemo() {
                   <Text
                     size="xs"
                     weight="semibold"
-                    className="uppercase text-muted-foreground"
+                    variant="label"
+                    tone="muted"
                   >
                     Prepare
                   </Text>
-                  <Heading4 className="mt-1 text-foreground">
-                    Review before export
-                  </Heading4>
-                  <Text size="sm" className="mt-1 text-muted-foreground">
-                    Check uncertain streaming matches, then export to a
-                    connected service.
-                  </Text>
+                  <div className="mt-1">
+                    <Heading4 tone="default">Review before export</Heading4>
+                  </div>
+                  <div className="mt-1">
+                    <Text size="sm" tone="muted">
+                      Check uncertain streaming matches, then export to a
+                      connected service.
+                    </Text>
+                  </div>
                   <ExportReadinessMetrics
                     className="mt-5"
                     matchedCount={3}
@@ -291,13 +301,15 @@ export function LandingSetlistDemo() {
                 className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="max-w-145">
-                  <Text size="sm" weight="semibold" className="text-foreground">
+                  <Text size="sm" weight="semibold" tone="default">
                     The sample scoring window is ready.
                   </Text>
-                  <Text size="sm" className="mt-1 text-muted-foreground">
-                    Reveal the ranked tracks to see how repeated appearances
-                    become confidence—and where a match still needs review.
-                  </Text>
+                  <div className="mt-1">
+                    <Text size="sm" tone="muted">
+                      Reveal the ranked tracks to see how repeated appearances
+                      become confidence—and where a match still needs review.
+                    </Text>
+                  </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2 text-muted-foreground">
                   <Text as="span" size="xs" weight="semibold">
