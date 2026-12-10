@@ -1,4 +1,5 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { RouterButton } from '@/components/router-button'
+import { createFileRoute } from '@tanstack/react-router'
 import { LazyMotion, domAnimation, useReducedMotion } from 'motion/react'
 
 import Footer from '@/components/Footer'
@@ -8,7 +9,6 @@ import { LandingInspectableEvidenceSection } from '@/components/product/landing-
 import { LandingInteractiveEvidenceSection } from '@/components/product/landing-interactive-evidence-section'
 import { LandingWorkflowSection } from '@/components/product/landing-workflow-section'
 import { WithNavbar } from '@/components/product/product-navbar'
-import { Button } from '@/components/ui/button'
 import { useAuthSession } from '@/hooks/use-auth-session'
 import { pageMetadata, siteUrl } from '@/lib/site-metadata'
 
@@ -31,18 +31,18 @@ function LandingRoute() {
 
   const authAction =
     !isSignedIn && !isSessionLoading ? (
-      <Button asChild size="lg" variant="outline" className="min-h-11">
-        <Link to="/auth">Sign in</Link>
-      </Button>
+      <RouterButton variant="outline" size="touch" to="/auth">
+        Sign in
+      </RouterButton>
     ) : isSignedIn && !isAuthenticated ? (
-      <Button asChild size="lg" variant="outline" className="min-h-11">
-        <Link
-          to="/auth"
-          search={{ redirect: '/app', verificationRequired: true }}
-        >
-          Verify email
-        </Link>
-      </Button>
+      <RouterButton
+        variant="outline"
+        size="touch"
+        to="/auth"
+        search={{ redirect: '/app', verificationRequired: true }}
+      >
+        Verify email
+      </RouterButton>
     ) : null
 
   return (

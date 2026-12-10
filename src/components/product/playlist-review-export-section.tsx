@@ -70,12 +70,14 @@ export function PlaylistReviewExportSection({
           className={`flex min-h-0 flex-1 flex-col${topContent ? ' lg:pt-8' : ''}`}
         >
           {!playlist && emptyTitle ? (
-            <Empty className="min-h-70 border border-border bg-card">
-              <EmptyHeader>
-                <EmptyTitle>{emptyTitle}</EmptyTitle>
-                <EmptyDescription>{emptyMessage}</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <div className="grid min-h-70 flex-1">
+              <Empty variant="card">
+                <EmptyHeader>
+                  <EmptyTitle>{emptyTitle}</EmptyTitle>
+                  <EmptyDescription>{emptyMessage}</EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            </div>
           ) : (
             <PlaylistPreview
               title={title}
@@ -88,15 +90,19 @@ export function PlaylistReviewExportSection({
           )}
 
           {errorMessage ? (
-            <Text size="sm" className="mt-3 text-destructive">
-              {errorMessage}
-            </Text>
+            <div className="mt-3">
+              <Text size="sm" tone="danger">
+                {errorMessage}
+              </Text>
+            </div>
           ) : null}
 
           {isLoading ? (
-            <Text size="sm" className="mt-4 text-muted-foreground">
-              {loadingMessage}
-            </Text>
+            <div className="mt-4">
+              <Text size="sm" tone="muted">
+                {loadingMessage}
+              </Text>
+            </div>
           ) : null}
         </section>
       </div>

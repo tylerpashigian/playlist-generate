@@ -54,7 +54,7 @@ function BasicDialog({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose render={<Button type="button" variant="outline" />}>
+          <DialogClose type="button" variant="outline">
             Close
           </DialogClose>
         </DialogFooter>

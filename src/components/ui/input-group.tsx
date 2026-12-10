@@ -1,22 +1,26 @@
+import { withoutStyleOverrides } from './ui-props'
+import type { UIProps } from './ui-props'
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
 import type { VariantProps } from 'class-variance-authority'
 
+import { Button as ButtonPrimitive } from '@base-ui/react/button'
 import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from './internal/button-variants'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 
-function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
+function InputGroup({
+  width = 'full',
+  ...props
+}: UIProps<React.ComponentProps<'div'>> & { width?: 'auto' | 'full' }) {
   return (
     <div
       data-slot="input-group"
       role="group"
-      className={cn(
-        'group/input-group relative flex h-9 w-full min-w-0 items-center rounded-md border border-input shadow-xs transition-[color,box-shadow] outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5',
-        className,
-      )}
-      {...props}
+      data-width={width}
+      className="group/input-group [&:has([data-slot=combobox-clear])_[data-slot=combobox-input-trigger]]:hidden [&_[data-slot=combobox-input-trigger][data-pressed]]:bg-transparent relative flex h-9 w-full data-[width=auto]:w-auto min-w-0 items-center rounded-md border border-input shadow-xs transition-[color,box-shadow] outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5"
+      {...withoutStyleOverrides(props)}
     />
   )
 }
@@ -43,23 +47,24 @@ const inputGroupAddonVariants = cva(
 )
 
 function InputGroupAddon({
-  className,
   align = 'inline-start',
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>) {
+}: UIProps<
+  React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>
+>) {
   return (
     <div
       role="group"
       data-slot="input-group-addon"
       data-align={align}
-      className={cn(inputGroupAddonVariants({ align }), className)}
+      className={inputGroupAddonVariants({ align })}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest('button')) {
           return
         }
         e.currentTarget.parentElement?.querySelector('input')?.focus()
       }}
-      {...props}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
@@ -83,66 +88,56 @@ const inputGroupButtonVariants = cva(
 )
 
 function InputGroupButton({
-  className,
   type = 'button',
   variant = 'ghost',
   size = 'xs',
   ...props
-}: Omit<React.ComponentProps<typeof Button>, 'size' | 'type'> &
-  VariantProps<typeof inputGroupButtonVariants> & {
-    type?: 'button' | 'submit' | 'reset'
-  }) {
+}: UIProps<
+  Omit<ButtonPrimitive.Props, 'nativeButton'> &
+    Pick<VariantProps<typeof buttonVariants>, 'variant'> &
+    VariantProps<typeof inputGroupButtonVariants> & {
+      type?: 'button' | 'submit' | 'reset'
+    }
+>) {
   return (
-    <Button
+    <ButtonPrimitive
+      data-slot="button"
       type={type}
       data-size={size}
-      variant={variant}
-      className={cn(inputGroupButtonVariants({ size }), className)}
-      {...props}
+      className={cn(
+        buttonVariants({ variant }),
+        inputGroupButtonVariants({ size }),
+      )}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
+function InputGroupText(props: UIProps<React.ComponentProps<'span'>>) {
   return (
     <span
-      className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
+      className="flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-function InputGroupInput({
-  className,
-  ...props
-}: React.ComponentProps<'input'>) {
+function InputGroupInput(props: UIProps<React.ComponentProps<'input'>>) {
   return (
     <Input
       data-slot="input-group-control"
-      className={cn(
-        'flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent',
-        className,
-      )}
-      {...props}
+      variant="grouped"
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-function InputGroupTextarea({
-  className,
-  ...props
-}: React.ComponentProps<'textarea'>) {
+function InputGroupTextarea(props: UIProps<React.ComponentProps<'textarea'>>) {
   return (
     <Textarea
       data-slot="input-group-control"
-      className={cn(
-        'flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent',
-        className,
-      )}
-      {...props}
+      variant="grouped"
+      {...withoutStyleOverrides(props)}
     />
   )
 }

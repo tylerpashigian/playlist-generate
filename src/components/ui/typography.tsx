@@ -1,6 +1,7 @@
-import * as React from 'react'
-
+import type * as React from 'react'
 import { cn } from '@/lib/utils'
+import { withoutStyleOverrides } from './ui-props'
+import type { UIProps } from './ui-props'
 
 const textSizeClasses = {
   xs: 'text-xs',
@@ -15,93 +16,120 @@ const textWeightClasses = {
   semibold: 'font-semibold',
 } as const
 
+const textToneClasses = {
+  inherit: undefined,
+  default: 'text-foreground',
+  muted: 'text-muted-foreground',
+  danger: 'text-destructive',
+  success: 'text-green-700',
+  review: 'text-review',
+  inverse: 'text-background/60',
+  'inverse-muted': 'text-background/55',
+  'inverse-subtle': 'text-background/45',
+} as const
+
 interface BaseTextProps {
   size?: keyof typeof textSizeClasses
   weight?: keyof typeof textWeightClasses
+  tone?: keyof typeof textToneClasses
+  variant?: 'default' | 'label' | 'eyebrow'
+  wrap?: 'default' | 'balance' | 'truncate'
 }
 
-type ParagraphTextProps = BaseTextProps &
-  React.ComponentPropsWithoutRef<'p'> & {
-    as?: 'p'
-  }
+export type TextProps = BaseTextProps &
+  (
+    | (UIProps<React.ComponentPropsWithoutRef<'p'>> & { as?: 'p' })
+    | (UIProps<React.ComponentPropsWithoutRef<'span'>> & { as: 'span' })
+    | (UIProps<React.ComponentPropsWithoutRef<'div'>> & { as: 'div' })
+  )
 
-type SpanTextProps = BaseTextProps &
-  React.ComponentPropsWithoutRef<'span'> & {
-    as: 'span'
-  }
-
-type DivTextProps = BaseTextProps &
-  React.ComponentPropsWithoutRef<'div'> & {
-    as: 'div'
-  }
-
-export type TextProps = ParagraphTextProps | SpanTextProps | DivTextProps
-
-function getTextClassName({
+export function Text({
+  as,
   size = 'md',
   weight = 'regular',
-  className,
-}: Pick<BaseTextProps, 'size' | 'weight'> & { className?: string }) {
-  return cn(textSizeClasses[size], textWeightClasses[weight], className)
+  tone = 'inherit',
+  variant = 'default',
+  wrap = 'default',
+  ...elementProps
+}: TextProps) {
+  const className = cn(
+    textSizeClasses[size],
+    textWeightClasses[weight],
+    textToneClasses[tone],
+    variant !== 'default' && 'uppercase',
+    variant === 'eyebrow' && 'tracking-[0.08em]',
+    wrap === 'balance' && 'text-balance',
+    wrap === 'truncate' && 'truncate',
+  )
+
+  const Element = as ?? 'p'
+  return (
+    <Element {...withoutStyleOverrides(elementProps)} className={className} />
+  )
 }
 
-export function Text(props: TextProps) {
-  if (props.as === 'span') {
-    const { as: _as, size, weight, className, ...spanProps } = props
+type HeadingProps = UIProps<React.ComponentProps<'h1'>> & {
+  wrap?: BaseTextProps['wrap']
+  tone?: BaseTextProps['tone']
+}
 
-    return (
-      <span
-        className={getTextClassName({ size, weight, className })}
-        {...spanProps}
-      />
-    )
-  }
-
-  if (props.as === 'div') {
-    const { as: _as, size, weight, className, ...divProps } = props
-
-    return (
-      <div
-        className={getTextClassName({ size, weight, className })}
-        {...divProps}
-      />
-    )
-  }
-
-  const { as: _as, size, weight, className, ...paragraphProps } = props
-
+export function Heading1({ wrap, tone = 'inherit', ...props }: HeadingProps) {
   return (
-    <p
-      className={getTextClassName({ size, weight, className })}
-      {...paragraphProps}
+    <h1
+      {...withoutStyleOverrides(props)}
+      className={cn(
+        'type-heading-1',
+        textToneClasses[tone],
+        wrap === 'balance' && 'text-balance',
+        wrap === 'truncate' && 'truncate',
+      )}
     />
   )
 }
 
-export function Heading1({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h1 className={cn('type-heading-1', className)} {...props} />
+export function Heading2({ wrap, tone = 'inherit', ...props }: HeadingProps) {
+  return (
+    <h2
+      {...withoutStyleOverrides(props)}
+      className={cn(
+        'type-heading-2',
+        textToneClasses[tone],
+        wrap === 'balance' && 'text-balance',
+        wrap === 'truncate' && 'truncate',
+      )}
+    />
+  )
 }
 
-export function Heading2({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn('type-heading-2', className)} {...props} />
-}
-
-export function Heading3({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('type-heading-3', className)} {...props} />
+export function Heading3({ wrap, tone = 'inherit', ...props }: HeadingProps) {
+  return (
+    <h3
+      {...withoutStyleOverrides(props)}
+      className={cn(
+        'type-heading-3',
+        textToneClasses[tone],
+        wrap === 'balance' && 'text-balance',
+        wrap === 'truncate' && 'truncate',
+      )}
+    />
+  )
 }
 
 export function Heading4({
-  className,
+  wrap,
+  tone = 'inherit',
+  size = 'md',
   ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h4 className={cn('type-heading-4', className)} {...props} />
+}: HeadingProps & { size?: 'md' | 'lg' }) {
+  return (
+    <h4
+      {...withoutStyleOverrides(props)}
+      className={cn(
+        size === 'lg' ? 'type-heading-3' : 'type-heading-4',
+        textToneClasses[tone],
+        wrap === 'balance' && 'text-balance',
+        wrap === 'truncate' && 'truncate',
+      )}
+    />
+  )
 }

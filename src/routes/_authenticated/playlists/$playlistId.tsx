@@ -142,21 +142,23 @@ function PlaylistDetailRoute() {
                   <Text
                     size="xs"
                     weight="semibold"
-                    className="uppercase text-muted-foreground"
+                    variant="label"
+                    tone="muted"
                   >
                     Saved playlist
                   </Text>
-                  <Heading3 className="mt-3 text-foreground">
-                    {playlist?.name ?? 'Playlist detail'}
-                  </Heading3>
-                  <Text
-                    size="sm"
-                    className="mt-2 max-w-150 text-muted-foreground"
-                  >
-                    {playlist
-                      ? `${playlist.trackCount} tracks from ${playlist.artist.name}`
-                      : 'Review confidence scores and export status.'}
-                  </Text>
+                  <div className="mt-3">
+                    <Heading3 tone="default">
+                      {playlist?.name ?? 'Playlist detail'}
+                    </Heading3>
+                  </div>
+                  <div className="mt-2 max-w-150">
+                    <Text size="sm" tone="muted">
+                      {playlist
+                        ? `${playlist.trackCount} tracks from ${playlist.artist.name}`
+                        : 'Review confidence scores and export status.'}
+                    </Text>
+                  </div>
                 </div>
                 {playlist ? (
                   <div className="flex flex-wrap gap-2">

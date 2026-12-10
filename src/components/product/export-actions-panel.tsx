@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { Button, ButtonLink } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -121,13 +121,15 @@ function MetricCard({
         as="div"
         size="lg"
         weight="semibold"
-        className={tone === 'review' ? 'text-review' : 'text-foreground'}
+        tone={tone === 'review' ? 'review' : 'default'}
       >
         {value}
       </Text>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        {label}
-      </Text>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          {label}
+        </Text>
+      </div>
     </div>
   )
 }
@@ -165,17 +167,18 @@ export function ExportActionsPanel({
 
   return (
     <section className={cn('min-w-0 text-card-foreground', className)}>
-      <Text
-        size="xs"
-        weight="semibold"
-        className="uppercase text-muted-foreground"
-      >
+      <Text size="xs" weight="semibold" variant="label" tone="muted">
         Exports
       </Text>
-      <Heading4 className="mt-1 text-foreground">Streaming exports</Heading4>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        Review service-specific matches before exporting to connected services.
-      </Text>
+      <div className="mt-1">
+        <Heading4 tone="default">Streaming exports</Heading4>
+      </div>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          Review service-specific matches before exporting to connected
+          services.
+        </Text>
+      </div>
 
       {selectedGroup ? (
         <>
@@ -189,7 +192,7 @@ export function ExportActionsPanel({
                 }
               }}
             >
-              <SelectTrigger id="export-streaming-service" className="w-full">
+              <SelectTrigger id="export-streaming-service" fullWidth>
                 <SelectValue>
                   {selectedGroup.label ??
                     formatProviderName(selectedGroup.provider)}
@@ -208,9 +211,11 @@ export function ExportActionsPanel({
           <ExportActionProviderGroup group={selectedGroup} />
         </>
       ) : (
-        <Text size="sm" className="mt-5 text-muted-foreground">
-          No streaming services are available.
-        </Text>
+        <div className="mt-5">
+          <Text size="sm" tone="muted">
+            No streaming services are available.
+          </Text>
+        </div>
       )}
     </section>
   )
@@ -239,15 +244,17 @@ function ExportActionProviderGroup({ group }: { group: ExportActionGroup }) {
 
   return (
     <section className="pt-5">
-      <Text size="sm" className="text-muted-foreground">
+      <Text size="sm" tone="muted">
         Automatically match tracks, review decisions, and export to{' '}
         {providerName}.
       </Text>
 
       {errorMessage ? (
-        <Text size="sm" className="mt-3 text-destructive">
-          {errorMessage}
-        </Text>
+        <div className="mt-3">
+          <Text size="sm" tone="danger">
+            {errorMessage}
+          </Text>
+        </div>
       ) : null}
 
       {selectedPlaylist || matches.length ? (
@@ -299,26 +306,28 @@ function ExportActionProviderGroup({ group }: { group: ExportActionGroup }) {
       </div>
 
       {exportResult ? (
-        <Text size="sm" className="mt-4 text-muted-foreground">
-          Exported {exportResult.exportedTrackCount} tracks
-          {exportResult.externalUrl ? (
-            <>
-              {' '}
-              to{' '}
-              <a
-                href={exportResult.externalUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-primary"
-              >
-                <Text as="span" size="sm" weight="semibold">
-                  {formatProviderName(exportResult.provider)}
-                </Text>
-              </a>
-            </>
-          ) : null}
-          .
-        </Text>
+        <div className="mt-4">
+          <Text size="sm" tone="muted">
+            Exported {exportResult.exportedTrackCount} tracks
+            {exportResult.externalUrl ? (
+              <>
+                {' '}
+                to{' '}
+                <a
+                  href={exportResult.externalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary"
+                >
+                  <Text as="span" size="sm" weight="semibold">
+                    {formatProviderName(exportResult.provider)}
+                  </Text>
+                </a>
+              </>
+            ) : null}
+            .
+          </Text>
+        </div>
       ) : null}
     </section>
   )
@@ -327,16 +336,20 @@ function ExportActionProviderGroup({ group }: { group: ExportActionGroup }) {
 function ConnectionRequiredNotice({ providerName }: { providerName: string }) {
   return (
     <section className="border-y border-border py-5">
-      <Text size="sm" weight="semibold" className="text-foreground">
+      <Text size="sm" weight="semibold" tone="default">
         Connect {providerName} to export
       </Text>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        Connect your account from Profile to match tracks and export this
-        playlist.
-      </Text>
-      <Button asChild size="sm" variant="outline" className="mt-3">
-        <a href="/profile">Manage connections</a>
-      </Button>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          Connect your account from Profile to match tracks and export this
+          playlist.
+        </Text>
+      </div>
+      <div className="mt-3">
+        <ButtonLink size="sm" variant="outline" href="/profile">
+          Manage connections
+        </ButtonLink>
+      </div>
     </section>
   )
 }

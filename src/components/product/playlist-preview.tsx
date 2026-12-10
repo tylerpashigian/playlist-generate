@@ -111,13 +111,13 @@ export function PlaylistPreview({
         {title || subtitle || actions ? (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              {title ? (
-                <Heading4 className="text-foreground">{title}</Heading4>
-              ) : null}
+              {title ? <Heading4 tone="default">{title}</Heading4> : null}
               {subtitle ? (
-                <Text size="sm" className="mt-1 text-muted-foreground">
-                  {subtitle}
-                </Text>
+                <div className="mt-1">
+                  <Text size="sm" tone="muted">
+                    {subtitle}
+                  </Text>
+                </div>
               ) : null}
             </div>
             {actions ? <div className="shrink-0">{actions}</div> : null}
@@ -182,35 +182,24 @@ function PlaylistPreviewRow({
             : '',
         )}
       >
-        <Text
-          as="span"
-          size="xs"
-          weight="semibold"
-          className="text-muted-foreground"
-        >
+        <Text as="span" size="xs" weight="semibold" tone="muted">
           {String(track.position).padStart(2, '0')}
         </Text>
         <div className="flex min-w-0 flex-col items-start gap-1">
-          <Text
-            size="sm"
-            weight="semibold"
-            className="w-full truncate text-foreground"
-          >
-            {track.title}
-          </Text>
-          <Text
-            size="xs"
-            className={cn(
-              'w-full truncate text-muted-foreground',
-              compact ? 'hidden sm:block' : '',
-            )}
-          >
-            {track.evidence}
-            <span className={track.isCover ? '' : 'hidden sm:inline'}>
-              {' '}
-              · {track.detail}
-            </span>
-          </Text>
+          <div className="w-full">
+            <Text size="sm" weight="semibold" wrap="truncate" tone="default">
+              {track.title}
+            </Text>
+          </div>
+          <div className={cn('w-full', compact && 'hidden sm:block')}>
+            <Text size="xs" wrap="truncate" tone="muted">
+              {track.evidence}
+              <span className={track.isCover ? '' : 'hidden sm:inline'}>
+                {' '}
+                · {track.detail}
+              </span>
+            </Text>
+          </div>
         </div>
         {hasConfidenceEvidence ? (
           <Button
@@ -221,7 +210,7 @@ function PlaylistPreviewRow({
             aria-label={`${Math.round(track.confidenceScore)}% confidence. ${
               isEvidenceOpen ? 'Hide' : 'Show'
             } evidence for ${track.title}`}
-            className="min-h-11 gap-1 px-3"
+            size="touch-sm"
             onClick={() => setIsEvidenceOpen((current) => !current)}
           >
             <span style={{ color: scoreColor }}>
@@ -239,15 +228,11 @@ function PlaylistPreviewRow({
             />
           </Button>
         ) : (
-          <Text
-            as="span"
-            size="sm"
-            weight="semibold"
-            className="bg-card px-3 py-1"
-            style={{ color: scoreColor }}
-          >
-            {Math.round(track.confidenceScore)}%
-          </Text>
+          <span className="bg-card px-3 py-1" style={{ color: scoreColor }}>
+            <Text as="span" size="sm" weight="semibold">
+              {Math.round(track.confidenceScore)}%
+            </Text>
+          </span>
         )}
         {action ? <div className="col-auto">{action}</div> : null}
       </div>
@@ -323,12 +308,12 @@ function EvidenceFact({
   return (
     <div className={className}>
       <dt>
-        <Text as="span" size="xs" className="text-muted-foreground">
+        <Text as="span" size="xs" tone="muted">
           {label}
         </Text>
       </dt>
       <dd className="mt-1">
-        <Text as="span" size="sm" weight="semibold" className="text-foreground">
+        <Text as="span" size="sm" weight="semibold" tone="default">
           {value}
         </Text>
       </dd>
