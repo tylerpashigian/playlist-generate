@@ -14,3 +14,7 @@ storybook-static
 __unconfig*
 todos.json
 .impeccable/critique/
+
+.turbo
+.vercel
+.pnpm-store

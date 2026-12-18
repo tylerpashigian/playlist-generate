@@ -5,11 +5,11 @@ name: Prisma Database Migrations
 on:
   workflow_dispatch:
   push:
-    branches: [ "develop", "main" ]
+    branches: ['develop', 'main']
     paths:
-      - ".github/workflows/prisma-prod-migration.yml"
-      - "prisma/schema.prisma"
-      - "prisma/migrations/**"
+      - '.github/workflows/prisma-prod-migration.yml'
+      - 'apps/web/prisma/schema.prisma'
+      - 'apps/web/prisma/migrations/**'
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     concurrency:
-      group: "db-migrate-development"
+      group: 'db-migrate-development'
       cancel-in-progress: false
 
     environment: preview
@@ -39,14 +39,14 @@ jobs:
       - name: Apply Prisma migrations
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: pnpm exec prisma migrate deploy --schema prisma/schema.prisma
+        run: pnpm --filter web exec prisma migrate deploy
 
   migrate-prod:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     concurrency:
-      group: "db-migrate-production"
+      group: 'db-migrate-production'
       cancel-in-progress: false
 
     environment: production
@@ -65,4 +65,4 @@ jobs:
       - name: Apply Prisma migrations
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: pnpm exec prisma migrate deploy --schema prisma/schema.prisma
+        run: pnpm --filter web exec prisma migrate deploy
