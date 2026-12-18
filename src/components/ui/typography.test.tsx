@@ -2,13 +2,7 @@
 
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  Heading1,
-  Heading2,
-  Heading3,
-  Heading4,
-  Text,
-} from './typography'
+import { Heading1, Heading2, Heading3, Heading4, Text } from './typography'
 
 afterEach(() => {
   cleanup()
@@ -47,9 +41,9 @@ describe('typography components', () => {
     expect(screen.getByText('confidence scores').tagName).toBe('SPAN')
   })
 
-  it('keeps text size utilities when color classes are provided', () => {
+  it('keeps text size utilities when a tone is provided', () => {
     render(
-      <Text size="xs" className="text-muted-foreground">
+      <Text size="xs" tone="muted">
         Small muted copy
       </Text>,
     )

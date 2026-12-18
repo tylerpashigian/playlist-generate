@@ -30,9 +30,11 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <Select defaultValue="spotify">
-      <SelectTrigger className="w-56">
-        <SelectValue placeholder="Choose provider" />
-      </SelectTrigger>
+      <div className="w-56">
+        <SelectTrigger fullWidth>
+          <SelectValue placeholder="Choose provider" />
+        </SelectTrigger>
+      </div>
       <SelectContent>
         <SelectGroup>
           <SelectLabel>Streaming providers</SelectLabel>
@@ -48,9 +50,11 @@ export const Default: Story = {
 export const WithGroups: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-64">
-        <SelectValue placeholder="Choose playlist status" />
-      </SelectTrigger>
+      <div className="w-64">
+        <SelectTrigger fullWidth>
+          <SelectValue placeholder="Choose playlist status" />
+        </SelectTrigger>
+      </div>
       <SelectContent>
         <SelectGroup>
           <SelectLabel>Active</SelectLabel>
@@ -70,9 +74,11 @@ export const WithGroups: Story = {
 export const Disabled: Story = {
   render: () => (
     <Select disabled defaultValue="spotify">
-      <SelectTrigger className="w-56">
-        <SelectValue />
-      </SelectTrigger>
+      <div className="w-56">
+        <SelectTrigger fullWidth>
+          <SelectValue />
+        </SelectTrigger>
+      </div>
       <SelectContent>
         <SelectGroup>
           <SelectItem value="spotify">Spotify</SelectItem>

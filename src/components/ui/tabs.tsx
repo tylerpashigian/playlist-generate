@@ -1,3 +1,5 @@
+import { withoutStyleOverrides } from './ui-props'
+import type { UIProps } from './ui-props'
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva } from 'class-variance-authority'
 import type { VariantProps } from 'class-variance-authority'
@@ -5,19 +7,19 @@ import type { VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 function Tabs({
-  className,
   orientation = 'horizontal',
+  layout = 'default',
   ...props
-}: TabsPrimitive.Root.Props) {
+}: UIProps<TabsPrimitive.Root.Props> & { layout?: 'default' | 'fill' }) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
       className={cn(
         'group/tabs flex gap-2 data-horizontal:flex-col',
-        className,
+        layout === 'fill' && 'min-h-0 flex-1 flex-col gap-0',
       )}
-      {...props}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
@@ -38,21 +40,23 @@ const tabsListVariants = cva(
 )
 
 function TabsList({
-  className,
   variant = 'default',
+  fullWidth = false,
   ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: UIProps<TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>> & {
+  fullWidth?: boolean
+}) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
-      {...props}
+      className={cn(tabsListVariants({ variant }), fullWidth && 'w-full')}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+function TabsTrigger(props: UIProps<TabsPrimitive.Tab.Props>) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
@@ -61,21 +65,26 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
         'data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
         'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:-bottom-1.25 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
-        className,
       )}
-      {...props}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+function TabsContent({
+  layout = 'default',
+  ...props
+}: UIProps<TabsPrimitive.Panel.Props> & { layout?: 'default' | 'fill' }) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn('flex-1 text-sm outline-none', className)}
-      {...props}
+      className={cn(
+        'flex-1 text-sm outline-none',
+        layout === 'fill' && 'flex min-h-0 data-hidden:hidden',
+      )}
+      {...withoutStyleOverrides(props)}
     />
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+export { Tabs, TabsList, TabsTrigger, TabsContent }

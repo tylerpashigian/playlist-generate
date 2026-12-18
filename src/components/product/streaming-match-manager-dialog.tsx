@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, ButtonLink } from '@/components/ui/button'
 import {
   Combobox,
   ComboboxContent,
@@ -12,14 +12,12 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
 import {
   Drawer,
   DrawerContent,
   DrawerDescription,
-  DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer'
 import { Input } from '@/components/ui/input'
@@ -153,17 +151,13 @@ function DesktopMatchManagerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        size="xl"
-        showCloseButton
-        className="flex h-[calc(100dvh-2rem)] max-h-170 flex-col gap-0 overflow-hidden p-0 xl:max-h-208"
-      >
-        <DialogHeader className="relative shrink-0 border-b border-border px-5 py-4 pr-14 sm:px-6 sm:py-5 sm:pr-16">
+      <DialogContent size="xl" showCloseButton layout="scrollable">
+        <div className="relative flex shrink-0 flex-col gap-2 border-b border-border px-5 py-4 pr-14 sm:px-6 sm:py-5 sm:pr-16">
           <DialogTitle>Manage track matches</DialogTitle>
           <DialogDescription>
             Resolve uncertain recordings before exporting your playlist.
           </DialogDescription>
-        </DialogHeader>
+        </div>
 
         <div
           className="flex min-h-0 flex-1"
@@ -268,38 +262,34 @@ function MobileMatchManagerDrawer({
       showSwipeHandle
       swipeDirection="down"
     >
-      <DrawerContent className="[--drawer-height:calc(100dvh-1rem)] data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-1rem)]">
-        <DrawerHeader className="border-b border-border pb-4 text-left">
+      <DrawerContent size="screen">
+        <div className="shrink-0 border-b border-border p-4 text-left">
           <div>
-            <DrawerTitle className="type-heading-4">
-              Manage track matches
-            </DrawerTitle>
+            <DrawerTitle size="lg">Manage track matches</DrawerTitle>
             <DrawerDescription>
               Resolve uncertain recordings before exporting your playlist.
             </DrawerDescription>
           </div>
-        </DrawerHeader>
+        </div>
 
         <Tabs
           value={mobileView}
           onValueChange={(value) =>
             onMobileViewChange(value as 'tracks' | 'match')
           }
-          className="min-h-0 flex-1 flex-col gap-0"
+          layout="fill"
           data-testid="mobile-match-manager"
         >
-          <TabsList className="mx-5 mt-4 w-[calc(100%-2.5rem)] shrink-0">
-            <TabsTrigger value="tracks">
-              Tracks · {unresolvedCount} remaining
-            </TabsTrigger>
-            <TabsTrigger value="match">Match</TabsTrigger>
-          </TabsList>
+          <div className="mx-5 mt-4 shrink-0">
+            <TabsList fullWidth>
+              <TabsTrigger value="tracks">
+                Tracks · {unresolvedCount} remaining
+              </TabsTrigger>
+              <TabsTrigger value="match">Match</TabsTrigger>
+            </TabsList>
+          </div>
 
-          <TabsContent
-            value="tracks"
-            keepMounted
-            className="flex min-h-0 data-hidden:hidden"
-          >
+          <TabsContent value="tracks" keepMounted layout="fill">
             <TrackBrowser
               trackRows={trackRows}
               trackCount={trackCount}
@@ -315,11 +305,7 @@ function MobileMatchManagerDrawer({
             />
           </TabsContent>
 
-          <TabsContent
-            value="match"
-            keepMounted
-            className="flex min-h-0 data-hidden:hidden"
-          >
+          <TabsContent value="match" keepMounted layout="fill">
             <MatchEditor
               key={`mobile:${track?.id ?? 'none'}:${selectedProvider ?? 'none'}`}
               inputId="mobile-streaming-track-search"
@@ -388,12 +374,12 @@ function TrackBrowser({
             Playlist tracks
           </Text>
           <div className="text-right">
-            <Text size="xs" weight="semibold" className="text-foreground">
+            <Text size="xs" weight="semibold" tone="default">
               {isReviewComplete
                 ? 'Ready to export'
                 : `${unresolvedCount} remaining`}
             </Text>
-            <Text size="xs" className="text-muted-foreground">
+            <Text size="xs" tone="muted">
               {resolvedCount} of {trackCount} resolved
             </Text>
           </div>
@@ -413,7 +399,7 @@ function TrackBrowser({
               size="sm"
               variant={filter === option.value ? 'default' : 'outline'}
               aria-pressed={filter === option.value}
-              className="shrink-0"
+
               onClick={() => onFilterChange(option.value)}
             >
               {option.label}
@@ -464,16 +450,18 @@ function TrackBrowserEmptyState({
   return (
     <div className="grid justify-items-center gap-3 p-6 text-center">
       <div>
-        <Text size="sm" weight="semibold" className="text-foreground">
+        <Text size="sm" weight="semibold" tone="default">
           {isReviewComplete
             ? 'Every included track is resolved.'
             : 'No tracks match this view.'}
         </Text>
-        <Text size="xs" className="mt-1 text-muted-foreground">
-          {isReviewComplete
-            ? 'Review another status or return to export.'
-            : 'Clear the search or change the status filter.'}
-        </Text>
+        <div className="mt-1">
+          <Text size="xs" tone="muted">
+            {isReviewComplete
+              ? 'Review another status or return to export.'
+              : 'Clear the search or change the status filter.'}
+          </Text>
+        </div>
       </div>
       <div className="flex flex-wrap justify-center gap-2">
         {query ? (
@@ -527,14 +515,14 @@ function TrackBrowserRow({
         aria-current={selected ? 'true' : undefined}
         onClick={() => onSelect(trackId)}
       >
-        <Text as="span" size="xs" className="text-muted-foreground">
+        <Text as="span" size="xs" tone="muted">
           {String(row.track.position).padStart(2, '0')}
         </Text>
         <span className="grid min-w-0 gap-1">
-          <Text as="span" size="sm" weight="semibold" className="truncate">
+          <Text as="span" size="sm" weight="semibold" wrap="truncate">
             {row.track.title}
           </Text>
-          <Text as="span" size="xs" className="truncate text-muted-foreground">
+          <Text as="span" size="xs" wrap="truncate" tone="muted">
             {getTrackMatchDetail(row)}
           </Text>
         </span>
@@ -647,7 +635,7 @@ function MatchEditor({
   if (!track) {
     return (
       <div className="flex flex-1 items-center justify-center p-4 text-center sm:p-6">
-        <Text size="sm" className="text-muted-foreground">
+        <Text size="sm" tone="muted">
           Select a track to manage its streaming match.
         </Text>
       </div>
@@ -666,14 +654,18 @@ function MatchEditor({
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="grid gap-4 p-4 sm:p-6">
           <div className="border-b border-border pb-4">
-            <Text size="xs" weight="semibold" className="text-muted-foreground">
+            <Text size="xs" weight="semibold" tone="muted">
               Playlist track
             </Text>
-            <Heading4 className="mt-1 text-foreground">{track.title}</Heading4>
+            <div className="mt-1">
+              <Heading4 tone="default">{track.title}</Heading4>
+            </div>
             {context ? (
-              <Text size="sm" className="mt-1 text-muted-foreground">
-                {context}
-              </Text>
+              <div className="mt-1">
+                <Text size="sm" tone="muted">
+                  {context}
+                </Text>
+              </div>
             ) : null}
           </div>
 
@@ -685,7 +677,7 @@ function MatchEditor({
                 onValueChange={onProviderChange}
                 disabled={isSaving}
               >
-                <SelectTrigger id={selectId} className="w-full">
+                <SelectTrigger id={selectId} fullWidth>
                   <SelectValue placeholder="Select a streaming service">
                     {providerName}
                   </SelectValue>
@@ -746,7 +738,7 @@ function MatchEditor({
                 >
                   <ComboboxInput
                     id={inputId}
-                    className="w-full"
+                    fullWidth
                     aria-label={
                       providerName ? `Search ${providerName}` : 'Search tracks'
                     }
@@ -824,7 +816,7 @@ function MatchEditor({
         <Button
           type="button"
           variant="ghost"
-          className="min-h-11 sm:min-h-0"
+          size="touch-responsive"
           onClick={onCancel}
         >
           Done
@@ -834,32 +826,36 @@ function MatchEditor({
             <Button
               type="button"
               variant="outline"
-              className="min-h-11 sm:min-h-0"
+              size="touch-responsive"
               disabled={!selectedProvider || isSaving}
               onClick={() => void onSkip().catch(() => undefined)}
             >
               {providerName ? `Skip on ${providerName}` : 'Skip export'}
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="col-span-2 min-h-11 sm:min-h-0"
-              disabled={!selectedProvider || isSaving}
-              onClick={onNext}
-            >
-              {nextLabel}
-            </Button>
+            <div className="col-span-2 grid">
+              <Button
+                type="button"
+                variant="outline"
+                size="touch-responsive"
+                disabled={!selectedProvider || isSaving}
+                onClick={onNext}
+              >
+                {nextLabel}
+              </Button>
+            </div>
           </>
         ) : null}
         {!isConnectionRequired && hasProposedMatch ? (
-          <Button
-            type="button"
-            className="col-span-2 min-h-11 sm:min-h-0"
-            disabled={!selectedProvider || isSaving}
-            onClick={() => void onConfirm().catch(() => undefined)}
-          >
-            Confirm match
-          </Button>
+          <div className="col-span-2 grid">
+            <Button
+              type="button"
+              size="touch-responsive"
+              disabled={!selectedProvider || isSaving}
+              onClick={() => void onConfirm().catch(() => undefined)}
+            >
+              Confirm match
+            </Button>
+          </div>
         ) : null}
       </div>
     </section>
@@ -875,16 +871,20 @@ function ConnectionRequiredNotice({
 
   return (
     <div className="border-y border-border py-4">
-      <Text size="sm" weight="semibold" className="text-foreground">
+      <Text size="sm" weight="semibold" tone="default">
         Connect {serviceName} to match tracks
       </Text>
-      <Text size="sm" className="mt-1 text-muted-foreground">
-        Manage your streaming connections from your profile before matching or
-        exporting.
-      </Text>
-      <Button asChild size="sm" variant="outline" className="mt-3">
-        <a href="/profile">Manage connections</a>
-      </Button>
+      <div className="mt-1">
+        <Text size="sm" tone="muted">
+          Manage your streaming connections from your profile before matching or
+          exporting.
+        </Text>
+      </div>
+      <div className="mt-3">
+        <ButtonLink size="sm" variant="outline" href="/profile">
+          Manage connections
+        </ButtonLink>
+      </div>
     </div>
   )
 }
@@ -932,12 +932,12 @@ function EvidenceFact({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
       <dt>
-        <Text as="span" size="xs" className="text-muted-foreground">
+        <Text as="span" size="xs" tone="muted">
           {label}
         </Text>
       </dt>
       <dd className="mt-1 truncate">
-        <Text as="span" size="sm" weight="semibold" className="text-foreground">
+        <Text as="span" size="sm" weight="semibold" tone="default">
           {value}
         </Text>
       </dd>
@@ -961,25 +961,27 @@ function CurrentMatchSummary({
 
   return (
     <div className="min-w-0 border-b border-border pb-4">
-      <Text size="xs" weight="semibold" className="text-muted-foreground">
+      <Text size="xs" weight="semibold" tone="muted">
         {hasProposedMatch ? 'Suggested' : 'Current'} {serviceName} recording
       </Text>
       {currentMatch?.trackName ? (
         <>
-          <Text
-            size="md"
-            weight="semibold"
-            className="mt-1 truncate text-foreground"
-          >
-            {currentMatch.trackName}
-          </Text>
-          <Text size="sm" className="mt-1 text-muted-foreground">
-            {formatMatchMetadata(currentMatch)}
-          </Text>
-          {hasProposedMatch && matchConfidence ? (
-            <Text size="xs" className="mt-2 text-muted-foreground">
-              {matchConfidence} · Review before confirming.
+          <div className="mt-1">
+            <Text size="md" weight="semibold" wrap="truncate" tone="default">
+              {currentMatch.trackName}
             </Text>
+          </div>
+          <div className="mt-1">
+            <Text size="sm" tone="muted">
+              {formatMatchMetadata(currentMatch)}
+            </Text>
+          </div>
+          {hasProposedMatch && matchConfidence ? (
+            <div className="mt-2">
+              <Text size="xs" tone="muted">
+                {matchConfidence} · Review before confirming.
+              </Text>
+            </div>
           ) : null}
           {currentMatch.externalUrl ? (
             <a
@@ -995,9 +997,11 @@ function CurrentMatchSummary({
           ) : null}
         </>
       ) : (
-        <Text size="sm" className="mt-1 text-muted-foreground">
-          No provider recording is saved yet.
-        </Text>
+        <div className="mt-1">
+          <Text size="sm" tone="muted">
+            No provider recording is saved yet.
+          </Text>
+        </div>
       )}
     </div>
   )
@@ -1011,19 +1015,23 @@ function OperationFeedback({
   message: string
 }) {
   return (
-    <Text
-      as="div"
-      role={status === 'error' ? 'alert' : 'status'}
-      aria-live={status === 'error' ? 'assertive' : 'polite'}
+    <div
       className={cn(
         'border px-3 py-2',
         status === 'error'
-          ? 'border-destructive/30 bg-destructive/5 text-destructive'
-          : 'border-border bg-muted/50 text-foreground',
+          ? 'border-destructive/30 bg-destructive/5'
+          : 'border-border bg-muted/50',
       )}
     >
-      {message}
-    </Text>
+      <Text
+        as="div"
+        role={status === 'error' ? 'alert' : 'status'}
+        aria-live={status === 'error' ? 'assertive' : 'polite'}
+        tone={status === 'error' ? 'danger' : 'default'}
+      >
+        {message}
+      </Text>
+    </div>
   )
 }
 
@@ -1046,14 +1054,12 @@ function InlineOperationError({
         compact ? 'mt-0' : '',
       )}
     >
-      <Text size="xs" className="text-current">
-        {message}
-      </Text>
+      <Text size="xs">{message}</Text>
       <Button
         type="button"
-        size="sm"
-        variant="outline"
-        className="min-h-11 border-destructive/30 bg-background text-foreground sm:min-h-0"
+
+        size="touch-responsive-sm"
+        variant="outline-destructive"
         onClick={onRetry}
       >
         {actionLabel}
@@ -1065,9 +1071,11 @@ function InlineOperationError({
 function CurrentStatus({ status }: { status: StreamingTrackReviewStatus }) {
   return (
     <div className="grid content-start gap-2 self-end sm:self-auto">
-      <Text size="sm" weight="semibold" className="sr-only sm:not-sr-only">
-        Current status
-      </Text>
+      <div className="sr-only sm:not-sr-only">
+        <Text size="sm" weight="semibold">
+          Current status
+        </Text>
+      </div>
       <div
         className={cn(
           'flex h-9 items-center gap-2 rounded-md bg-muted px-3',
@@ -1093,13 +1101,13 @@ function StreamingTrackCandidateResult({
 }) {
   return (
     <span className="grid min-w-0 flex-1 gap-1">
-      <Text as="span" size="sm" weight="semibold" className="truncate">
+      <Text as="span" size="sm" weight="semibold" wrap="truncate">
         {candidate.title}
       </Text>
-      <Text as="span" size="xs" className="truncate text-muted-foreground">
+      <Text as="span" size="xs" wrap="truncate" tone="muted">
         {candidate.artistName} · {candidate.albumName}
       </Text>
-      <Text as="span" size="xs" className="text-muted-foreground">
+      <Text as="span" size="xs" tone="muted">
         {formatDuration(candidate.durationMs)}
       </Text>
     </span>

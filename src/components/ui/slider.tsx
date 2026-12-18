@@ -1,15 +1,14 @@
-import { Slider as SliderPrimitive } from "@base-ui/react/slider"
-
-import { cn } from "@/lib/utils.ts"
+import { withoutStyleOverrides } from './ui-props'
+import type { UIProps } from './ui-props'
+import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 
 function Slider({
-  className,
   defaultValue,
   value,
   min = 0,
   max = 100,
   ...props
-}: SliderPrimitive.Root.Props) {
+}: UIProps<SliderPrimitive.Root.Props>) {
   const _values = Array.isArray(value)
     ? value
     : Array.isArray(defaultValue)
@@ -18,14 +17,14 @@ function Slider({
 
   return (
     <SliderPrimitive.Root
-      className={cn("data-horizontal:w-full data-vertical:h-full", className)}
+      className="data-horizontal:w-full data-vertical:h-full"
       data-slot="slider"
       defaultValue={defaultValue}
       value={value}
       min={min}
       max={max}
       thumbAlignment="edge"
-      {...props}
+      {...withoutStyleOverrides(props)}
     >
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track

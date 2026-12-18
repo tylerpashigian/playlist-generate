@@ -1,10 +1,9 @@
-import { Link } from '@tanstack/react-router'
+import { RouterButton } from '@/components/router-button'
 import { ArrowRight01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { m } from 'motion/react'
 import type { ReactNode } from 'react'
 
-import { Button } from '@/components/ui/button'
 import { Heading1, Text } from '@/components/ui/typography'
 
 const recentShows = [
@@ -121,36 +120,39 @@ export function LandingHeroSection({
                 as="span"
                 size="xs"
                 weight="semibold"
-                className="uppercase tracking-[0.08em] text-muted-foreground"
+                variant="eyebrow"
+                tone="muted"
               >
                 Built from recent live shows
               </Text>
             </div>
 
-            <Heading1 className="mt-7 max-w-190 text-balance">
-              Know what they&apos;re playing{' '}
-              <span className="text-muted-foreground">before you go.</span>
-            </Heading1>
+            <div className="mt-7 max-w-190">
+              <Heading1 wrap="balance">
+                Know what they&apos;re playing{' '}
+                <span className="text-muted-foreground">before you go.</span>
+              </Heading1>
+            </div>
 
             <div className="mt-8 grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-              <Text size="lg" className="max-w-145 text-muted-foreground">
-                Search an artist, generate a confidence-ranked playlist from
-                recent setlists, and walk into the show ready for the songs most
-                likely to land.
-              </Text>
+              <div className="max-w-145">
+                <Text size="lg" tone="muted">
+                  Search an artist, generate a confidence-ranked playlist from
+                  recent setlists, and walk into the show ready for the songs
+                  most likely to land.
+                </Text>
+              </div>
 
               <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="group min-h-11 px-4">
-                  <Link to="/app">
-                    Start a playlist
-                    <HugeiconsIcon
-                      aria-hidden="true"
-                      icon={ArrowRight01Icon}
-                      strokeWidth={2}
-                      className="transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    />
-                  </Link>
-                </Button>
+                <RouterButton size="touch" to="/app">
+                  Start a playlist
+                  <HugeiconsIcon
+                    aria-hidden="true"
+                    icon={ArrowRight01Icon}
+                    strokeWidth={2}
+                    className="transition-transform duration-150 ease-out group-hover/button:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </RouterButton>
                 {authAction}
               </div>
             </div>
@@ -174,7 +176,7 @@ export function LandingHeroSection({
               <Text size="xs" weight="semibold">
                 Recent show ledger
               </Text>
-              <Text size="xs" className="text-muted-foreground">
+              <Text size="xs" tone="muted">
                 Newest first
               </Text>
             </div>
@@ -185,7 +187,7 @@ export function LandingHeroSection({
                   key={`${show.city}-${show.date}`}
                   className="group grid grid-cols-[2rem_minmax(0,1fr)_3.5rem] items-center gap-3 border-b border-border py-3 last:border-b-0"
                 >
-                  <Text as="span" size="xs" className="text-muted-foreground">
+                  <Text as="span" size="xs" tone="muted">
                     {String(index + 1).padStart(2, '0')}
                   </Text>
                   <div>
@@ -193,11 +195,7 @@ export function LandingHeroSection({
                       <Text as="span" size="sm" weight="semibold">
                         {show.city}
                       </Text>
-                      <Text
-                        as="span"
-                        size="xs"
-                        className="text-muted-foreground"
-                      >
+                      <Text as="span" size="xs" tone="muted">
                         {show.date}
                       </Text>
                     </div>
@@ -215,14 +213,11 @@ export function LandingHeroSection({
                       />
                     </span>
                   </div>
-                  <Text
-                    as="span"
-                    size="xs"
-                    weight="semibold"
-                    className="text-right text-muted-foreground transition-colors duration-150 ease group-hover:text-foreground motion-reduce:transition-none"
-                  >
-                    {show.weight}%
-                  </Text>
+                  <span className="text-right text-muted-foreground transition-colors duration-150 ease group-hover:text-foreground motion-reduce:transition-none">
+                    <Text as="span" size="xs" weight="semibold">
+                      {show.weight}%
+                    </Text>
+                  </span>
                 </div>
               ))}
             </div>
@@ -255,7 +250,7 @@ export function LandingHeroSection({
               <Text as="span" size="lg" weight="semibold">
                 {fact.value}
               </Text>
-              <Text as="span" size="xs" className="text-muted-foreground">
+              <Text as="span" size="xs" tone="muted">
                 {fact.label}
               </Text>
             </div>

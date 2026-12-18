@@ -143,7 +143,7 @@ describe('StreamingMatchManagerDialog', () => {
 
     expect(screen.getByText('Connect Spotify to match tracks')).toBeTruthy()
     expect(
-      screen.getByRole('button', { name: 'Manage connections' }),
+      screen.getByRole('link', { name: 'Manage connections' }),
     ).toHaveProperty('href', expect.stringContaining('/profile'))
     expect(
       screen.queryByPlaceholderText('Track title, artist, or album'),
