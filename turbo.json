@@ -1,0 +1,29 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalPassThroughEnv": ["XDG_CACHE_HOME", "XDG_DATA_HOME"],
+  "globalDependencies": ["eslint.config.js"],
+  "tasks": {
+    "dev": { "cache": false, "persistent": true, "passThroughEnv": ["*"] },
+    "build": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["*"]
+    },
+    "lint": { "dependsOn": ["^lint"] },
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": {
+      "dependsOn": ["^test"],
+      "cache": false,
+      "passThroughEnv": [
+        "BETTER_AUTH_*",
+        "APPLE_MUSIC_*",
+        "GOOGLE_*",
+        "SPOTIFY_*",
+        "SETLISTFM_API_KEY",
+        "RESEND_API_KEY",
+        "DATABASE_URL"
+      ]
+    }
+  }
+}

@@ -1,3 +1,12 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+**/.turbo/**
+**/.output/**
+**/storybook-static/**
+**/.pnpm-store/**
+**/.vercel/**
+**/.nitro/**
+.agents/**
+apps/web/src/generated/**
+apps/web/src/routeTree.gen.ts
