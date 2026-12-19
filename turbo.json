@@ -4,26 +4,34 @@
   "globalPassThroughEnv": ["XDG_CACHE_HOME", "XDG_DATA_HOME"],
   "globalDependencies": ["eslint.config.js"],
   "tasks": {
-    "dev": { "cache": false, "persistent": true, "passThroughEnv": ["*"] },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["*"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "cache": false,
       "passThroughEnv": ["*"]
     },
-    "lint": { "dependsOn": ["^lint"] },
-    "typecheck": { "dependsOn": ["^typecheck"] },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
     "test": {
       "dependsOn": ["^test"],
-      "cache": false,
-      "passThroughEnv": [
-        "BETTER_AUTH_*",
-        "APPLE_MUSIC_*",
-        "GOOGLE_*",
-        "SPOTIFY_*",
-        "SETLISTFM_API_KEY",
-        "RESEND_API_KEY",
-        "DATABASE_URL"
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/vitest.config.mts",
+        "$TURBO_ROOT$/tests/**",
+        "$TURBO_ROOT$/apps/web/tests/env.ts"
       ]
+    },
+    "test:integration": {
+      "cache": false,
+      "passThroughEnv": ["DOCKER_*", "TESTCONTAINERS_*"]
     }
   }
 }

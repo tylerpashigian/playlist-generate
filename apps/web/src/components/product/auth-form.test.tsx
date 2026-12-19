@@ -1,6 +1,4 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthForm } from './auth-form'
 
@@ -30,7 +28,6 @@ vi.mock('@/hooks/use-auth-session', () => ({
 }))
 
 afterEach(() => {
-  cleanup()
   vi.clearAllMocks()
   authMocks.isAuthenticating = false
 })
@@ -40,9 +37,7 @@ describe('AuthForm', () => {
     render(<AuthForm redirect="/app" />)
 
     expect(
-      screen.getByText(
-        'Use email or Google to access your app account.',
-      ),
+      screen.getByText('Use email or Google to access your app account.'),
     ).toBeTruthy()
 
     const googleButton = screen.getByRole('button', {

@@ -1,12 +1,6 @@
-// @vitest-environment jsdom
-
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import { PlaylistDetailLoading } from './playlist-detail-loading'
-
-afterEach(() => {
-  cleanup()
-})
 
 describe('PlaylistDetailLoading', () => {
   it('announces loading and renders five playlist item skeletons', () => {

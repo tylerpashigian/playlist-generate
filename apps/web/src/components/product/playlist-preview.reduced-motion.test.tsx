@@ -1,7 +1,5 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { PlaylistPreview } from './playlist-preview'
 import type { PlaylistPreviewTrack } from './playlist-preview'
 import type * as MotionReact from 'motion/react'
@@ -29,10 +27,6 @@ const track: PlaylistPreviewTrack = {
     lastPlayedAt: new Date('2026-07-18T00:00:00.000Z'),
   },
 }
-
-afterEach(() => {
-  cleanup()
-})
 
 describe('PlaylistPreview confidence evidence with reduced motion', () => {
   it('reveals evidence immediately', () => {

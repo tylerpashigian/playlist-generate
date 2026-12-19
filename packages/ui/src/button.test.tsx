@@ -1,10 +1,6 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { Button, ButtonLink } from './button'
-
-afterEach(cleanup)
 
 describe('Button and ButtonLink', () => {
   it('keeps native button and link semantics without forwarding styling overrides', () => {

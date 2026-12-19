@@ -1,7 +1,5 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { LandingSetlistDemo } from './landing-setlist-demo'
 import type * as MotionReact from 'motion/react'
 
@@ -12,10 +10,6 @@ vi.mock('motion/react', async (importOriginal) => {
     ...motion,
     useReducedMotion: () => true,
   }
-})
-
-afterEach(() => {
-  cleanup()
 })
 
 describe('LandingSetlistDemo with reduced motion', () => {

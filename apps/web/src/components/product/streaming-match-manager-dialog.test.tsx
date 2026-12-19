@@ -1,13 +1,5 @@
-// @vitest-environment jsdom
-
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { StreamingMatchManagerDialog } from './streaming-match-manager-dialog'
 import type {
   StreamingTrackCandidate,
@@ -26,8 +18,6 @@ vi.mock('@/hooks/use-breakpoint-value', () => ({
 beforeEach(() => {
   breakpoint.surface = 'dialog'
 })
-
-afterEach(cleanup)
 
 const track = {
   id: 'playlist-track-id',

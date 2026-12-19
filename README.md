@@ -43,6 +43,14 @@ pnpm run lint
 pnpm run check
 ```
 
+### Tests
+
+Run `pnpm test` for unit and component tests across both packages, or scope the run with `pnpm test:web` or `pnpm test:ui`. Use `pnpm test:watch` during development. Vitest runs TypeScript tests in Node and TSX tests in jsdom without starting TanStack Start or requiring provider credentials.
+
+With Docker running, use `pnpm test:integration` for the web app’s tRPC tests or `pnpm test:all` for both suites. Testcontainers starts a temporary PostgreSQL 16 database and applies the committed Prisma migrations. Tests call the router directly with explicit sessions and reset data between cases.
+
+Pull requests run the build, quality checks (lint, typecheck and unit/component tests), and integration tests independently.
+
 ## Database
 
 The database shortcuts load `apps/web/.env.local`. Use `pnpm prisma` for direct CLI access with exported environment variables.

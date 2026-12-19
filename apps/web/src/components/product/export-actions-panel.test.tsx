@@ -1,17 +1,11 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import {
   ExportActionsPanel,
   getExportReadinessMetrics,
 } from './export-actions-panel'
 import type { TrackMatch } from '@/models/streaming/models'
 import type { SavedPlaylist } from '@/models/playlists/models'
-
-afterEach(() => {
-  cleanup()
-})
 
 const savedPlaylist: SavedPlaylist = {
   id: 'playlist-id',

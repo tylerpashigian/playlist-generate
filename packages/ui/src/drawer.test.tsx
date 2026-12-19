@@ -1,13 +1,5 @@
-// @vitest-environment jsdom
-
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react'
-import { afterEach, expect, it } from 'vitest'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { expect, it } from 'vitest'
 import {
   Drawer,
   DrawerClose,
@@ -15,8 +7,6 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from './drawer'
-
-afterEach(cleanup)
 
 it('opens and closes the drawer through the styled trigger and close controls', async () => {
   render(

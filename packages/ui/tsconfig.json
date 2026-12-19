@@ -1,5 +1,5 @@
 {
-  "include": ["src", ".storybook/*.ts", "*.ts"],
+  "include": ["../../tests/setup.ts", "src", ".storybook/*.ts", "*.ts"],
 
   "compilerOptions": {
     "target": "ES2022",
