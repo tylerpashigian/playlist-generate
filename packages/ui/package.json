@@ -30,7 +30,7 @@
     "build-storybook": "storybook build",
     "lint": "eslint src .storybook",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --config ../../vitest.config.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
@@ -48,16 +48,12 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/react": "^16.3.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@tailwindcss/vite": "^4.1.18",
     "tailwindcss": "^4.1.18",
     "vite": "^8.0.0",
-    "vitest": "^4.1.5",
-    "jsdom": "^28.1.0",
     "typescript": "^6.0.2",
     "eslint": "^9.20.0",
     "@storybook/react-vite": "^10.2.15",

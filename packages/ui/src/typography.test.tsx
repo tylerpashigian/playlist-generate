@@ -1,12 +1,6 @@
-// @vitest-environment jsdom
-
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import { Heading1, Heading2, Heading3, Heading4, Text } from './typography'
-
-afterEach(() => {
-  cleanup()
-})
 
 describe('typography components', () => {
   it('renders fixed semantic heading components', () => {

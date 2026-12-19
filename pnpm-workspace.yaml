@@ -3,6 +3,9 @@ packages:
   - packages/*
 
 allowBuilds:
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
   '@prisma/engines': false
   esbuild: true
   lightningcss: true

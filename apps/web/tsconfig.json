@@ -1,5 +1,13 @@
 {
-  "include": ["src", "prisma", "*.ts"],
+  "include": [
+    "../../vitest.config.mts",
+    "../../tests/setup.ts",
+    "src",
+    "prisma",
+    "tests",
+    "*.mts",
+    "*.ts"
+  ],
 
   "compilerOptions": {
     "target": "ES2022",

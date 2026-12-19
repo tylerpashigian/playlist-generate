@@ -1,7 +1,5 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 
 import { PlaylistPreview, trackToPreviewTrack } from './playlist-preview'
 import type { PlaylistPreviewTrack } from './playlist-preview'
@@ -37,10 +35,6 @@ const tracks: Array<PlaylistPreviewTrack> = [
     },
   },
 ]
-
-afterEach(() => {
-  cleanup()
-})
 
 describe('PlaylistPreview confidence evidence', () => {
   it('maps canonical track evidence into the preview model', () => {

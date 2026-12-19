@@ -1,13 +1,7 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 
 import { LandingSetlistDemo } from './landing-setlist-demo'
-
-afterEach(() => {
-  cleanup()
-})
 
 describe('LandingSetlistDemo', () => {
   it('reveals ranked tracks and the review-before-export state', async () => {

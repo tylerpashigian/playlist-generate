@@ -1,6 +1,4 @@
-// @vitest-environment jsdom
-
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ConnectionPanel } from './connection-panel'
 import type { StreamingConnection } from '@/models/streaming/models'
@@ -38,9 +36,7 @@ function renderConnectionPanel(
 }
 
 describe('ConnectionPanel', () => {
-  afterEach(() => {
-    cleanup()
-  })
+  afterEach(() => {})
 
   it('disables Spotify disconnect when it is the only login method', () => {
     const onDisconnect = vi.fn()
